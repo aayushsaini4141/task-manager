@@ -1,0 +1,117 @@
+# Task Management API
+# Install "REST Client" extension by Huachao Mao to use this file
+# Click "Send Request" above any request to run it
+
+@baseUrl = http://localhost:3000
+@accessToken = ayuhsh-saini-task-management
+@refreshToken = ayuhsh-saini-task-management-refresh-token
+@taskId = 1
+
+###############################################################################
+# HEALTH CHECK
+###############################################################################
+
+### Health Check
+GET {{baseUrl}}/health
+
+###############################################################################
+# AUTH
+###############################################################################
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "Password1"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Password1"
+}
+
+### Refresh Token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Logout
+POST {{baseUrl}}/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+###############################################################################
+# TASKS  (copy accessToken from login/register response and paste above)
+###############################################################################
+
+### Get All Tasks (paginated)
+GET {{baseUrl}}/tasks?page=1&limit=10
+Authorization: Bearer {{accessToken}}
+
+### Get Tasks - filter by status
+GET {{baseUrl}}/tasks?page=1&limit=10&status=PENDING
+Authorization: Bearer {{accessToken}}
+
+### Get Tasks - search by title
+GET {{baseUrl}}/tasks?page=1&limit=10&search=my task
+Authorization: Bearer {{accessToken}}
+
+### Get Tasks - filter + search combined
+GET {{baseUrl}}/tasks?page=1&limit=10&status=IN_PROGRESS&search=task
+Authorization: Bearer {{accessToken}}
+
+### Create Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "title": "My First Task",
+  "description": "This is a test task description",
+  "status": "PENDING"
+}
+
+### Create Task (minimal - only title required)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "title": "Quick Task"
+}
+
+### Get Task by ID  (paste task id at the top of this file)
+GET {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{accessToken}}
+
+### Update Task
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "title": "Updated Task Title",
+  "description": "Updated description",
+  "status": "IN_PROGRESS"
+}
+
+### Toggle Task Status (PENDING → IN_PROGRESS → DONE → PENDING)
+PATCH {{baseUrl}}/tasks/{{taskId}}/toggle
+Authorization: Bearer {{accessToken}}
+
+### Delete Task
+DELETE {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{accessToken}}

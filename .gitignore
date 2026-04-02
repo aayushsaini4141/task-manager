@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+*.log
+
+# frontend
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# backend
+backend/prisma/migrations/
+
+# OS
+.DS_Store
+Thumbs.db
